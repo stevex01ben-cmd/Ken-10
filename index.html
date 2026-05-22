@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KEN 10 EVOLVE | Sci-Fi Fanfic Interface</title>
+    <meta name="description" content="A futuristic sci-fi terminal interface.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Intro Page -->
+    <div id="intro-page">
+        <img src="logo.png" alt="KEN 10 EVOLVE Logo" class="intro-logo" id="intro-title">
+    </div>
+
+    <!-- Landing Page -->
+    <div id="landing-page" style="display: none; opacity: 0;">
+        <div class="hud-overlay"></div>
+        <div class="tech-grid"></div>
+
+        <div class="center-card">
+            <div class="title-container">
+                <img src="logo.png" alt="Omnitrix Interface" class="game-logo">
+                <p class="subtitle" data-text="SYSTEM ONLINE">HEROES AWAKENING</p>
+                <h1 data-text="TERMINAL_01" style="display: none;">TERMINAL_01</h1>
+            </div>
+
+            <div class="menu-actions">
+                <button class="start-btn scifi-btn" id="start-story-btn">
+                    <span class="btn-text">HERO TIME</span>
+                    <span class="btn-decor"></span>
+                </button>
+                <button class="start-btn secondary-btn scifi-btn" id="reset-game-btn">
+                    <span class="btn-text">PURGE DATA</span>
+                    <span class="btn-decor"></span>
+                </button>
+                <button class="start-btn secondary-btn scifi-btn" id="toggle-music-btn">
+                    <span class="btn-text">AUDIO: MUTE</span>
+                    <span class="btn-decor"></span>
+                </button>
+            </div>
+        </div>
+    </div>
+    <audio id="bg-music" loop src="last background music.mp3"></audio>
+
+    <!-- Comic Reader View -->
+    <div id="comic-page" style="display: none; position: relative;">
+
+        <!-- Return to Menu CTA -->
+        <button onclick="location.reload()" class="start-btn secondary-btn scifi-btn return-menu-btn">
+            <span class="btn-text">&#8592; RETURN TO MENU</span>
+            <span class="btn-decor"></span>
+        </button>
+
+        <div class="comic-container" id="comic-container">
+            <!-- Panels injected here -->
+        </div>
+        <div class="comic-actions">
+            <button class="start-btn scifi-btn" id="fight-btn" style="display: none; max-width: 300px; margin: 0 auto;">
+                <span class="btn-text">COMPILE CODEX!</span>
+                <span class="btn-decor"></span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Game Arena -->
+    <div id="game-page" style="display: none;">
+        <div class="overlay"></div>
+        <div class="qa-container">
+            <h2 id="qa-question-text" class="qa-question">Question text goes here?</h2>
+            <div id="qa-options-container" class="qa-options">
+                <!-- Options injected here -->
+            </div>
+            <div id="qa-progress" class="qa-progress">Question 1 / 3</div>
+        </div>
+    </div>
+
+    <!-- Game Over Screen -->
+    <div id="game-over-screen"
+        style="display: none; position: fixed; inset: 0; z-index: 9999; flex-direction: column; justify-content: center; align-items: center; text-align: center;">
+
+        <img src="assets/Victory CTA design.png" id="victory-graphic" class="big-glitchy-img fade-in"
+            style="display: none;" alt="Victory">
+        <img src="assets/Defeat CTA design.png" id="defeat-graphic" class="big-glitchy-img fade-in"
+            style="display: none;" alt="Defeat">
+
+        <p id="game-over-message"
+            style="color: var(--text-main); font-size: 1.5rem; max-width: 600px; margin: 2rem auto; font-family: 'Playfair Display', serif; line-height: 1.6; text-shadow: 0 0 10px rgba(255,255,255,0.3);">
+        </p>
+
+        <div id="game-over-buttons"
+            style="margin-top: 1rem; display: flex; flex-direction: column; gap: 0.5rem; width: 100%; max-width: 300px;">
+            <button class="start-btn scifi-btn" id="continue-story-btn" style="display: none;">
+                <span class="btn-text">CONTINUE STORY</span>
+                <span class="btn-decor"></span>
+            </button>
+            <button class="start-btn secondary-btn scifi-btn" id="save-progress-btn" style="display: none;">
+                <span class="btn-text">SAVE GAME</span>
+                <span class="btn-decor"></span>
+            </button>
+            <button class="start-btn secondary-btn scifi-btn" id="victory-return-btn" style="display: none;"
+                onclick="location.reload()">
+                <span class="btn-text">RETURN TO MENU</span>
+                <span class="btn-decor"></span>
+            </button>
+
+            <button class="start-btn scifi-btn" id="replay-btn" style="display: none;">
+                <span class="btn-text">REPLAY BATTLE</span>
+                <span class="btn-decor"></span>
+            </button>
+            <button class="start-btn secondary-btn scifi-btn" id="defeat-return-btn" style="display: none;"
+                onclick="location.reload()">
+                <span class="btn-text">RETURN TO MENU</span>
+                <span class="btn-decor"></span>
+            </button>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+
+</html>
